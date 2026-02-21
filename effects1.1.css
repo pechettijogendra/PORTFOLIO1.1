@@ -1,0 +1,606 @@
+/* ============================================================
+   effects.css — High-end Interactive & Animation Layer
+   P. Jogendra Portfolio
+   ============================================================ */
+
+/* ── 1. CSS CUSTOM PROPERTY ANIMATIONS ── */
+@property --glow-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --shimmer-x {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: -100%;
+}
+
+/* ── 2. PAGE LOAD PROGRESS BAR ── */
+#page-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, transparent, var(--accent), #fff, var(--accent));
+  z-index: 9999;
+  transition: width 0.2s ease;
+  box-shadow: 0 0 12px var(--accent), 0 0 24px rgba(0,229,255,.4);
+}
+
+/* ── 3. MAGNETIC BUTTON WRAPPER ── */
+.magnetic {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ── 4. TYPEWRITER CURSOR ── */
+.typewriter-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--accent);
+  margin-left: 4px;
+  vertical-align: middle;
+  animation: cursorBlink 1s step-end infinite;
+  box-shadow: 0 0 8px var(--accent);
+}
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ── 5. ROTATING BORDER GLOW on Cards ── */
+.glow-border {
+  position: relative;
+  z-index: 0;
+}
+.glow-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--glow-angle),
+    transparent 0%,
+    var(--accent) 10%,
+    transparent 20%
+  );
+  animation: rotateBorder 4s linear infinite;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.glow-border:hover::before { opacity: 1; }
+@keyframes rotateBorder {
+  to { --glow-angle: 360deg; }
+}
+
+/* ── 6. SHIMMER EFFECT on Skill Bars ── */
+.bar-fill::before,
+.pb-fill::before {
+  content: '';
+  position: absolute;
+  inset: -2px 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,0.6) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: shimmerBar 2.5s ease-in-out infinite;
+  animation-delay: 2s;
+}
+@keyframes shimmerBar {
+  0%   { transform: translateX(-100%); }
+  60%  { transform: translateX(300%); }
+  100% { transform: translateX(300%); }
+}
+
+/* ── 7. TEXT GLITCH EFFECT on Hero Headline ── */
+.glitch {
+  position: relative;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+.glitch::before {
+  color: var(--accent);
+  clip-path: polygon(0 30%, 100% 30%, 100% 50%, 0 50%);
+  transform: translateX(-2px);
+  animation: glitchTop 4s infinite linear;
+}
+.glitch::after {
+  color: rgba(255,100,200,0.7);
+  clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+  transform: translateX(2px);
+  animation: glitchBottom 4s infinite linear;
+}
+@keyframes glitchTop {
+  0%,90%,100%   { transform: translateX(0); opacity: 0; }
+  91%           { transform: translateX(-3px); opacity: 1; }
+  93%           { transform: translateX(3px); opacity: 1; }
+  95%           { transform: translateX(0); opacity: 0; }
+}
+@keyframes glitchBottom {
+  0%,90%,100%   { transform: translateX(0); opacity: 0; }
+  92%           { transform: translateX(3px); opacity: 1; }
+  94%           { transform: translateX(-3px); opacity: 1; }
+  96%           { transform: translateX(0); opacity: 0; }
+}
+
+/* ── 8. HOVER LIFT + GLOW on Project Cards ── */
+.proj-card {
+  transition:
+    border-color 0.4s ease,
+    transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 0.5s ease !important;
+}
+.proj-card:hover {
+  transform: translateY(-6px) scale(1.005);
+  box-shadow:
+    0 24px 80px rgba(0,229,255,0.08),
+    0 0 0 1px rgba(0,229,255,0.15),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+/* ── 9. SPOTLIGHT CURSOR EFFECT (overlay) ── */
+#spotlight {
+  position: fixed;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(0,229,255,0.04) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s;
+  mix-blend-mode: screen;
+}
+
+/* ── 10. SCROLL-TRIGGERED COUNTER ANIMATION ── */
+.astat-num {
+  transition: color 0.3s;
+}
+.astat-num.counting { color: var(--accent) !important; }
+
+/* ── 11. FLOATING PARTICLES (CSS-only) ── */
+.particles-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+.particle {
+  position: absolute;
+  width: 1px; height: 1px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 4px var(--accent);
+  animation: particleDrift linear infinite;
+  opacity: 0;
+}
+@keyframes particleDrift {
+  0%   { transform: translateY(100vh) translateX(0); opacity: 0; }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.3; }
+  100% { transform: translateY(-10vh) translateX(var(--drift)); opacity: 0; }
+}
+
+/* ── 12. SECTION DIVIDER ANIMATED LINE ── */
+.section-divider {
+  position: relative;
+  height: 1px;
+  background: var(--border);
+  overflow: hidden;
+  margin: 0;
+}
+.section-divider::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  animation: dividerScan 3s ease-in-out infinite;
+}
+@keyframes dividerScan {
+  0%   { left: -60%; }
+  100% { left: 160%; }
+}
+
+/* ── 13. NAV LINK UNDERLINE ANIMATION ── */
+.nav-links a:not(.hire) {
+  position: relative;
+}
+.nav-links a:not(.hire)::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0;
+  width: 0; height: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+  transition: width 0.3s ease;
+}
+.nav-links a:not(.hire):hover::after { width: 100%; }
+
+/* ── 14. SKILL BLOCK ICON SPIN ON HOVER ── */
+.skill-block:hover .sb-icon {
+  animation: iconSpin 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes iconSpin {
+  0%   { transform: rotate(0deg) scale(1); }
+  50%  { transform: rotate(180deg) scale(1.2); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* ── 15. BUTTON RIPPLE ── */
+.btn-main, .cf-btn {
+  overflow: hidden;
+}
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(0,229,255,0.25);
+  transform: scale(0);
+  animation: rippleOut 0.6s linear;
+  pointer-events: none;
+}
+@keyframes rippleOut {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* ── 16. PROFILE FRAME PULSE ── */
+.profile-frame {
+  animation: framePulse 4s ease-in-out infinite;
+}
+@keyframes framePulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(0,229,255,0); }
+  50%      { box-shadow: 0 0 40px 2px rgba(0,229,255,0.08); }
+}
+
+/* ── 17. CONTACT LINK ITEM SLIDE ── */
+.cl-item {
+  position: relative;
+  overflow: hidden;
+}
+.cl-item::before {
+  content: '';
+  position: absolute;
+  left: -100%; top: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0,229,255,0.03), transparent);
+  transition: left 0.5s ease;
+}
+.cl-item:hover::before { left: 100%; }
+
+/* ── 18. HERO EYEBROW FLICKER ── */
+.eyebrow span {
+  animation: textFlicker 8s ease-in-out infinite;
+}
+@keyframes textFlicker {
+  0%,95%,100% { opacity: 1; }
+  96%          { opacity: 0.6; }
+  97%          { opacity: 1; }
+  98%          { opacity: 0.4; }
+  99%          { opacity: 1; }
+}
+
+/* ── 19. FLOATING BADGE GLOW PULSE ── */
+.fc {
+  animation-fill-mode: both;
+}
+.fc::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(0,229,255,0.1), transparent, rgba(0,229,255,0.05));
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.fc:hover::after { opacity: 1; }
+
+/* ── 20. SCROLL REVEAL VARIANTS ── */
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-right {
+  opacity: 0;
+  transform: translateX(32px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-left.visible,
+.reveal-right.visible,
+.reveal-scale.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── 21. TRUE LENS CARD GLOW ── */
+.proj-card.full {
+  transition:
+    border-color 0.4s,
+    box-shadow 0.5s,
+    transform 0.5s cubic-bezier(0.23, 1, 0.32, 1) !important;
+}
+.proj-card.full:hover {
+  box-shadow:
+    0 32px 100px rgba(0,229,255,0.12),
+    0 0 0 1px rgba(0,229,255,0.2),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+/* ── 22. SECTION TITLE LETTER SPACING ANIMATION ── */
+.section-title {
+  transition: letter-spacing 0.6s ease;
+}
+.section-title.visible-ls {
+  animation: titleBreath 6s ease-in-out infinite;
+}
+@keyframes titleBreath {
+  0%,100% { letter-spacing: -0.03em; }
+  50%      { letter-spacing: -0.01em; }
+}
+
+/* ── 23. INPUT FOCUS GLOW ── */
+.cf-input:focus,
+.cf-textarea:focus {
+  box-shadow:
+    0 0 0 1px rgba(0,229,255,0.35),
+    0 4px 24px rgba(0,229,255,0.08),
+    inset 0 1px 0 rgba(0,229,255,0.05);
+}
+
+/* ── 24. LOGO HOVER EFFECT ── */
+.logo {
+  transition: letter-spacing 0.4s ease;
+  cursor: default;
+}
+.logo:hover { letter-spacing: 0.28em; }
+.logo em {
+  display: inline-block;
+  transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+.logo:hover em {
+  transform: scale(1.3);
+  text-shadow: 0 0 16px var(--accent), 0 0 32px rgba(0,229,255,0.4);
+}
+
+/* ── 25. CARD 3D SHADOW UNDER STAGE ── */
+.stage::after {
+  content: '';
+  position: absolute;
+  bottom: -24px;
+  left: 10%;
+  right: 10%;
+  height: 40px;
+  background: radial-gradient(ellipse, rgba(0,229,255,0.15) 0%, transparent 70%);
+  filter: blur(12px);
+  z-index: -1;
+  animation: shadowPulse 6s ease-in-out infinite;
+}
+@keyframes shadowPulse {
+  0%,100% { opacity: 0.5; transform: scaleX(1); }
+  50%      { opacity: 0.2; transform: scaleX(0.8); }
+}
+
+/* ── 26. AVAILABILITY DOT RIPPLE ── */
+.avail-dot {
+  position: relative;
+}
+.avail-dot::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,255,136,0.4);
+  animation: availRipple 2s ease-out infinite;
+}
+@keyframes availRipple {
+  0%  { transform: scale(1); opacity: 0.8; }
+  100%{ transform: scale(2.4); opacity: 0; }
+}
+
+/* ── 27. ABOUT STATS HOVER ── */
+.astat {
+  transition: border-color 0.3s, padding-left 0.3s;
+  cursor: default;
+}
+.astat:hover {
+  border-color: rgba(0,229,255,0.3);
+  padding-left: clamp(14px, 2.5vw, 28px);
+}
+.astat:hover .astat-num { color: var(--accent); }
+
+/* ── 28. FOOTER LOGO GLITCH ── */
+.footer-logo:hover em {
+  animation: microGlitch 0.3s steps(2) infinite;
+}
+@keyframes microGlitch {
+  0%   { transform: translateX(0); }
+  25%  { transform: translateX(-2px); color: #ff0080; }
+  75%  { transform: translateX(2px); color: var(--accent); }
+  100% { transform: translateX(0); }
+}
+
+/* ── 29. MOBILE MENU LINK STAGGER ── */
+.mobile-menu a {
+  transform: translateY(20px);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), opacity 0.4s ease, color 0.3s;
+}
+.mobile-menu.open a:nth-child(1) { transform:translateY(0); opacity:1; transition-delay:0.05s; }
+.mobile-menu.open a:nth-child(2) { transform:translateY(0); opacity:1; transition-delay:0.1s; }
+.mobile-menu.open a:nth-child(3) { transform:translateY(0); opacity:1; transition-delay:0.15s; }
+.mobile-menu.open a:nth-child(4) { transform:translateY(0); opacity:1; transition-delay:0.2s; }
+
+/* ── 30. CORNER BRACKETS ROTATE SLOW ── */
+.corner {
+  transition: opacity 0.4s;
+}
+.c-tl { animation: cornerPulseTL 6s ease-in-out infinite; }
+.c-tr { animation: cornerPulseTR 6s ease-in-out infinite 1.5s; }
+.c-bl { animation: cornerPulseBL 6s ease-in-out infinite 3s; }
+.c-br { animation: cornerPulseBR 6s ease-in-out infinite 4.5s; }
+@keyframes cornerPulseTL { 0%,100%{opacity:.45;transform:translate(0,0)} 50%{opacity:.8;transform:translate(1px,1px)} }
+@keyframes cornerPulseTR { 0%,100%{opacity:.45;transform:translate(0,0)} 50%{opacity:.8;transform:translate(-1px,1px)} }
+@keyframes cornerPulseBL { 0%,100%{opacity:.45;transform:translate(0,0)} 50%{opacity:.8;transform:translate(1px,-1px)} }
+@keyframes cornerPulseBR { 0%,100%{opacity:.45;transform:translate(0,0)} 50%{opacity:.8;transform:translate(-1px,-1px)} }
+
+/* ── 31. PROJ TAG BLINK (WIP) ── */
+.proj-tag.wip {
+  animation: wipBlink 2s ease-in-out infinite;
+}
+@keyframes wipBlink {
+  0%,100% { opacity:1; }
+  50%      { opacity:0.5; }
+}
+
+/* ── 32. SKILL TOOL TAG HOVER ── */
+.sb-tool {
+  transition: border-color 0.25s, color 0.25s, background 0.25s;
+  cursor: default;
+}
+.sb-tool:hover {
+  border-color: rgba(0,229,255,0.3);
+  color: var(--accent);
+  background: rgba(0,229,255,0.05);
+}
+
+/* ── 33. SMOOTH SECTION ENTER (stagger children) ── */
+.reveal.visible .astat:nth-child(1) { transition-delay: 0s; }
+.reveal.visible .astat:nth-child(2) { transition-delay: 0.1s; }
+.reveal.visible .astat:nth-child(3) { transition-delay: 0.2s; }
+.reveal.visible .astat:nth-child(4) { transition-delay: 0.3s; }
+
+.reveal.visible .skill-block:nth-child(1) { transition-delay: 0s; }
+.reveal.visible .skill-block:nth-child(2) { transition-delay: 0.12s; }
+.reveal.visible .skill-block:nth-child(3) { transition-delay: 0.24s; }
+
+/* ── 34. CHIP DOT TRAIL ── */
+.chip-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,229,255,0.25);
+  animation: chipTrail 2s ease-out infinite;
+}
+@keyframes chipTrail {
+  0%  { transform: scale(1); opacity: 0.6; }
+  100%{ transform: scale(2.5); opacity: 0; }
+}
+
+/* ── 35. HIGH-END SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--accent), rgba(0,229,255,0.2));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ── 36. SELECTION COLOR ── */
+::selection {
+  background: rgba(0,229,255,0.2);
+  color: var(--white);
+}
+
+/* ── 37. CARD BODY TILT SHIMMER LINE ── */
+.card-body .shimmer-sweep {
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255,255,255,0.03) 50%,
+    transparent 60%
+  );
+  pointer-events: none;
+  animation: cardSweep 5s ease-in-out infinite;
+  z-index: 10;
+}
+@keyframes cardSweep {
+  0%   { left: -60%; }
+  60%  { left: 140%; }
+  100% { left: 140%; }
+}
+
+/* ── 38. PROJ CARD NUMBER FLOAT ── */
+.proj-num {
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+.proj-card:hover .proj-num {
+  transform: translateY(-8px) scale(1.1);
+  opacity: 0.08;
+}
+
+/* ── 39. ABOUT BODY TEXT HIGHLIGHT ── */
+.about-body strong {
+  position: relative;
+  display: inline;
+}
+.about-body strong::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+  transition: width 0.6s ease;
+}
+.reveal.visible .about-body strong::after { width: 100%; }
+
+/* ── 40. FOOTER HOVER LINE ── */
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,229,255,0.4), transparent);
+  animation: footerLine 4s ease-in-out infinite;
+}
+@keyframes footerLine {
+  0%   { left: -60%; }
+  100% { left: 160%; }
+}
+
+/* ── RESPONSIVE ADJUSTMENTS ── */
+@media (max-width: 768px) {
+  /* Disable heavy effects on mobile for performance */
+  .glitch::before, .glitch::after { display: none; }
+  .proj-card:hover { transform: none; }
+  #spotlight { display: none; }
+  .particles-wrap { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
